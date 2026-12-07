@@ -1,0 +1,383 @@
+{
+  "checkedAt": "2026-12-06T16:52:39.311Z",
+  "method": "mx-only",
+  "counts": {
+    "verified": 0,
+    "risky": 0,
+    "invalid": 0,
+    "unknown": 53
+  },
+  "results": {
+    "sarvam-vivek": {
+      "email": "vivek@sarvam.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "sarvam-pratyush": {
+      "email": "pratyush@sarvam.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "composio-soham": {
+      "email": "soham@composio.dev",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "composio-karan": {
+      "email": "karan@composio.dev",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "smallest-sudarshan": {
+      "email": "sudarshan@smallest.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "truefoundry-nikunj": {
+      "email": "nikunj@truefoundry.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "truefoundry-abhishek": {
+      "email": "abhishek@truefoundry.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "neysa-sharad": {
+      "email": "sharad@neysa.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (neysa-ai.mail.protection.outlook.com); mailbox not checked",
+      "mx": "neysa-ai.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "emergent-mukund": {
+      "email": "mukund@emergent.sh",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "murf-ankur": {
+      "email": "ankur@murf.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "nuplay-abhishek": {
+      "email": "abhishek@nuplay.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "rocketium-satej": {
+      "email": "satej@rocketium.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "skit-sourabh": {
+      "email": "sourabh@skit.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "dodo-rishabh": {
+      "email": "rishabh@dodopayments.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "dodo-ayush": {
+      "email": "ayush@dodopayments.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "weekday-amit": {
+      "email": "amit@weekday.works",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "rocketlane-srikrishnan": {
+      "email": "srikrishnan@rocketlane.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "sprinto-girish": {
+      "email": "girish@sprinto.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "atomicwork-vijay": {
+      "email": "vijay.rayapati@atomicwork.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (atomicwork-com.mail.protection.outlook.com); mailbox not checked",
+      "mx": "atomicwork-com.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "atomicwork-kiran": {
+      "email": "kiran.darisi@atomicwork.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (atomicwork-com.mail.protection.outlook.com); mailbox not checked",
+      "mx": "atomicwork-com.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "superops-arvind": {
+      "email": "arvind@superops.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "spendflo-siddharth": {
+      "email": "siddharth@spendflo.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "scrut-aayush": {
+      "email": "aayush@scrut.io",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "appsmith-abhishek": {
+      "email": "abhishek@appsmith.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "limechat-aniket": {
+      "email": "aniket@limechat.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "plum-abhishek": {
+      "email": "abhishek@plumhq.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "100ms-kshitij": {
+      "email": "kshitij@100ms.live",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "hevo-manish": {
+      "email": "manish@hevodata.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "testsigma-rukmangada": {
+      "email": "rukmangada@testsigma.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "jar-misbah": {
+      "email": "misbah@myjar.app",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "kodo-deepti": {
+      "email": "deepti@kodo.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (kodo-in.mail.protection.outlook.com); mailbox not checked",
+      "mx": "kodo-in.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "kodo-gaurav": {
+      "email": "gaurav@kodo.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (kodo-in.mail.protection.outlook.com); mailbox not checked",
+      "mx": "kodo-in.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "finbox-rajat": {
+      "email": "rajat@finbox.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (finbox-in.mail.protection.outlook.com); mailbox not checked",
+      "mx": "finbox-in.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "finbox-srijan": {
+      "email": "srijan@finbox.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (finbox-in.mail.protection.outlook.com); mailbox not checked",
+      "mx": "finbox-in.mail.protection.outlook.com",
+      "method": "mx-only"
+    },
+    "hyperface-ramanathan": {
+      "email": "ramanathan@hyperface.co",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "decentro-rohit": {
+      "email": "rohit@decentro.tech",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "bureau-ranjan": {
+      "email": "ranjan@bureau.id",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "tartan-pramey": {
+      "email": "pramey@tartanhq.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "ultrahuman-mohit": {
+      "email": "mohit@ultrahuman.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "pixxel-awais": {
+      "email": "awais@pixxel.space",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "agnikul-srinath": {
+      "email": "srinath_ravichandran@agnikul.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "exponent-arun": {
+      "email": "arun@exponent.energy",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "supertails-varun": {
+      "email": "varun@supertails.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "mokobara-sangeet": {
+      "email": "sangeet@mokobara.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "fampay-kush": {
+      "email": "kush@famapp.in",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "fi-sumit": {
+      "email": "sumit@fi.money",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "leap-arnav": {
+      "email": "arnav.kumar@leapfinance.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "khatabook-ravish": {
+      "email": "ravish@khatabook.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (d366665a.ess.barracudanetworks.com); mailbox not checked",
+      "mx": "d366665a.ess.barracudanetworks.com",
+      "method": "mx-only"
+    },
+    "hasura-tanmai": {
+      "email": "tanmai@hasura.io",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "cashfree-akash": {
+      "email": "akash@cashfree.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (smtp.google.com); mailbox not checked",
+      "mx": "smtp.google.com",
+      "method": "mx-only"
+    },
+    "zolve-raghunandan": {
+      "email": "raghunandan@zolve.com",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "invideo-sanket": {
+      "email": "sanket@invideo.io",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    },
+    "devrev-dheeraj": {
+      "email": "dheeraj.pandey@devrev.ai",
+      "status": "unknown",
+      "detail": "Domain receives mail (aspmx.l.google.com); mailbox not checked",
+      "mx": "aspmx.l.google.com",
+      "method": "mx-only"
+    }
+  }
+}

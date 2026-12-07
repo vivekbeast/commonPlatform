@@ -1,0 +1,54 @@
+/*
+ * CommonGround v3 tokens: "clear sky".
+ * Graded sky-blue gradients with film grain, big tight white display type on colour,
+ * white pill buttons, airy white glass surfaces inside the app. One accent hue (sky blue)
+ * plus a warm peach used only for "due"/attention moments.
+ */
+:root {
+  color-scheme: light;
+
+  /* sky grade, top to horizon */
+  --sky-1: #5a9ff2;
+  --sky-2: #79b3f5;
+  --sky-3: #a8cdf8;
+  --sky-4: #dcebfc;
+  --horizon: #fbe9dc;
+
+  --paper: #f4f8fd;
+  --paper-2: #eaf1fa;
+  --surface: #ffffff;
+  --ink: #0f1a2e;
+  --ink-2: #33415c;
+  --muted: #64728c;
+  --faint: #98a3b8;
+  --rule: #e2e9f3;
+  --rule-2: #cfdaea;
+
+  --accent: #2f7cf0;
+  --accent-2: #1f66d6;
+  --accent-soft: #e6f0fe;
+  --accent-line: #b9d3fb;
+  --peach: #ff9a62;
+  --peach-soft: #fff0e6;
+  --mint: #18a56a;
+  --mint-soft: #e1f6ec;
+  --rose: #e5484d;
+  --rose-soft: #ffeaea;
+
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+
+  --soft: 0 1px 2px rgb(15 26 46 / 0.04), 0 10px 30px -14px rgb(31 102 214 / 0.22);
+  --lift: 0 30px 70px -24px rgb(15 26 46 / 0.35);
+  --glow: 0 8px 24px -8px rgb(47 124 240 / 0.55);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* film grain (SVG fractal noise), layered over gradients */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}

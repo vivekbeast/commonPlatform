@@ -1,0 +1,52 @@
+{
+  "name": "commonground-outreach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CommonGround \u2014 AI cold-outreach & matching workbench for Indian startups (Proofr Assignment)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "verify-mx": "node scripts/verify-mx.mjs",
+    "discover-emails": "node scripts/discover-emails.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "wrangler dev --config dist/server/wrangler.json",
+    "deploy:vinext": "vinext-cloudflare deploy --config dist/server/wrangler.json",
+    "verify-emails": "node scripts/verify-emails.mjs"
+  },
+  "dependencies": {
+    "@vinext/cloudflare": "^1.5.0",
+    "canvas-confetti": "^1.9.4",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.475.0",
+    "motion": "^15.0.1",
+    "next": "^15.2.4",
+    "nodemailer": "^6.10.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-server-dom-webpack": "^19.3.1",
+    "tailwind-merge": "^3.0.2",
+    "unpdf": "^0.12.1",
+    "vinext": "^1.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.1",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.13.10",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.171.0"
+  },
+  "type": "module"
+}

@@ -1,0 +1,43 @@
+# Self-hosted Reacher (MIT, https://github.com/reacherhq/check-if-email-exists)
+# Runs the SMTP mailbox check that Cloudflare Workers can't (they block outbound port 25).
+#
+# Easiest: run ./setup-vps.sh on a fresh Ubuntu server. It checks port 25, writes .env,
+# and starts this stack. Manual: cp .env.example .env, fill it in, `docker compose up -d`.
+#
+# Caddy serves Reacher over HTTPS with an automatic certificate. With no domain, the
+# hostname is <server-ip>.sslip.io (a public wildcard DNS that resolves to that IP).
+# Then point CommonGround at it (Cloudflare secrets on both workers):
+#   REACHER_URL     = https://<REACHER_HOSTNAME>
+#   REACHER_API_KEY = <REACHER_SECRET>     (sent as the x-reacher-secret header)
+
+services:
+  reacher:
+    image: reacherhq/backend:latest
+    restart: unless-stopped
+    expose:
+      - "8080" # only reachable by Caddy, never published directly
+    environment:
+      RCH__HTTP_HOST: "0.0.0.0"
+      RCH__HEADER_SECRET: "${REACHER_SECRET:?set REACHER_SECRET in .env}"
+      RCH__HELLO_NAME: "${REACHER_HOSTNAME:?set REACHER_HOSTNAME in .env}"
+      RCH__FROM_EMAIL: "verify@${REACHER_HOSTNAME}"
+      # Must stay below the app's 20 s wait (src/lib/email-verification.ts), so Reacher always answers first.
+      RCH__SMTP_TIMEOUT: "15"
+      # Optional: route SMTP checks through a SOCKS5 proxy that has port 25 open.
+      # RCH__PROXY__HOST: "proxy.example.com"
+      # RCH__PROXY__PORT: "1080"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${REACHER_HOSTNAME} --to reacher:8080
+    volumes:
+      - caddy_data:/data
+    depends_on:
+      - reacher
+
+volumes:
+  caddy_data:

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "commonground-email-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "commonground-v2",
+      "database_id": "b00ba872-958c-4199-a155-d68b2dd7cd03",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ENRICH_QUEUE",
+        "queue": "commonground-enrichment"
+      }
+    ]
+  }
+}

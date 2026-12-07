@@ -1,0 +1,42 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "commonground-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "commonground-v2",
+      "database_id": "b00ba872-958c-4199-a155-d68b2dd7cd03",
+      "migrations_dir": "../migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "04341ed68b6e4c868368003d1f231ac1"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ENRICH_QUEUE",
+        "queue": "commonground-enrichment"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "commonground-enrichment",
+        "max_batch_size": 5,
+        "max_batch_timeout": 10
+      }
+    ]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  }
+}

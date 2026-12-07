@@ -1,0 +1,58 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "commonground-app",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "vinext/server/fetch-handler",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05
+    }
+  },
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/*/_next/static/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "commonground-v2",
+      "database_id": "b00ba872-958c-4199-a155-d68b2dd7cd03",
+      "migrations_dir": "cloudflare/migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "04341ed68b6e4c868368003d1f231ac1"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "ENRICH_QUEUE",
+        "queue": "commonground-enrichment"
+      }
+    ]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "CLOUDFLARE_EDGE_URL": "https://commonground-web.vivektarnallya.workers.dev",
+    "TURNSTILE_HOSTNAMES": "commonground-app.vivektarnallya.workers.dev,localhost"
+  }
+}

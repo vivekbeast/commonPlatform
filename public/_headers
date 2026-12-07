@@ -1,0 +1,12 @@
+# Cloudflare static-asset headers. Assets are served without running the Worker, so the
+# security headers from src/middleware.ts are repeated here. (vinext skips its own
+# _headers when this file exists, so its immutable-cache rule is kept below.)
+/*
+  X-Content-Type-Options: nosniff
+  Cross-Origin-Resource-Policy: same-origin
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: DENY
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

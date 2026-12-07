@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+.env
+.env*.local
+!.env.example
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+/data/
+/dist/
+.vinext/
+.wrangler/
+
+# Local-only files, not part of the project
+previous_ai_model_chat.txt
+hero-demo.mp4
+.hallmark/
+worker-configuration.d.ts
+docs/SUBMISSION_GUIDE.md
+.dev.vars
+CommonGround_Methodology.docx

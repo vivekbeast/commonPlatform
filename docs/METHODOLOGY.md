@@ -56,11 +56,19 @@ I did not scrape LinkedIn or any login-gated site, and did not use purchased or 
 
 **How I chose them: would I want to work there?**
 
-- **Active and independent.** I dropped companies that had been acquired (Dyte, Zluri, Portkey) or wound down (Toplyne).
-- **Small enough that a founder reads email.** Mostly Seed to Series B, roughly 15 to 250 people.
+- **Active and independent.** Strong companies were dropped once they stopped being independent startups: Dyte (acquired by Cloudflare), Zluri (acquired by Infotech), Portkey (acquired by Palo Alto Networks) and Toplyne (shut down in 2024).
+- **Small enough that a founder reads email.** 36 of the 46 are Seed to Series B, and 41 have an estimated team of under about 250 people. A few larger, later-stage companies (Cashfree Payments, DevRev, Khatabook, Leap Finance, Fi Money) are included for candidates who want more structure.
 - **Builds real product with engineers at the core.** AI infrastructure, developer tools, payments, B2B SaaS and deep tech, rather than services or agencies.
 - **Hires for roles an early-career engineer can fill.** The most common hiring focus in the data is Full-Stack (20 founders), then React, TypeScript and Python.
 - **A spread of backgrounds,** so different candidates get different matches: IITs, NITs, BITS, IIMs, Anna University and global universities, and alumni of Google, Freshworks, Zoho, McKinsey and others.
+
+**Every startup has a written "why I'd work here" note** in the dataset (the `whyWorkHere` field), and every founder has a source link. A few examples:
+
+- **Composio:** a developer-first AI infrastructure startup with Series A funding and open-source traction.
+- **Appsmith:** a global open-source community (35k+ GitHub stars) built out of India.
+- **Pixxel:** hyperspectral satellites and geospatial AI, built in Bengaluru.
+- **Sprinto:** capital-efficient repeat founders building a global SaaS company.
+- **Dodo Payments:** a fast-moving seed-stage team solving billing, taxes and payouts for indie hackers and SaaS startups.
 
 **Known bias:** 37 of the 46 startups are in Bengaluru. That reflects where Indian product startups cluster, but more cities are the first thing to add.
 

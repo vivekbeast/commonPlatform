@@ -55,7 +55,14 @@ Short answers here; the full reasoning, numbers and trade-offs are in the [metho
 - **Stages:** Seed 4, Series A 14, Series B 18, Series C 5, Growth 5
 - **Cities:** Bengaluru 37, Mumbai 4, Chennai 4, Gurugram 1
 
-**Chosen as places I'd want to work:** active and independent (acquired or shut-down companies removed), small enough that founders read email (mostly Seed to Series B), engineering-led product companies, and hiring for roles an early-career engineer can fill.
+**Chosen as places I'd want to work:**
+
+- **Active and independent.** Dyte, Zluri and Portkey were dropped after being acquired, and Toplyne after shutting down.
+- **Small enough that founders read email.** 36 of the 46 are Seed to Series B.
+- **Engineering-led product companies.**
+- **Hiring for roles an early-career engineer can fill.**
+
+Every startup carries a one-line "why I'd work here" note in the data.
 
 Each record has the startup's one-liner, stage, team size and hiring focus, the founder's education, past companies and skills, and a source note. The data is in [`src/data/founders.ts`](src/data/founders.ts) and seeded into the D1 database.
 

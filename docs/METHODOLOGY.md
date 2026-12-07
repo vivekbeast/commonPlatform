@@ -81,6 +81,16 @@ I did not scrape LinkedIn or any login-gated site, and did not use purchased or 
 | 5. Paid fallback | Only for founders still unresolved, or whose domain accepts every address ("catch-all"), ask a finder API such as Hunter or Prospeo. Both charge only when they return an address. | About $0.025 per address found |
 | 6. Label and review | Store every address with where it came from, the method and the date. A person spot-checks before anything is used. | Human time |
 
+**India-specific sources.** US-centric databases (Crunchbase, Apollo) under-cover early Indian startups, so the pipeline leans on local ground truth:
+
+- **MCA filings (via Tofler or ZaubaCorp).** Every Indian company's directors are filed with the Ministry of Corporate Affairs. That confirms who is actually a current director, and flags founders who have resigned. Passive or nominee directors are ignored. MCA gives names and company identity (CIN, DIN), not emails.
+- **Cohort and portfolio rosters.** YC (India filter), Antler India, Peak XV Surge, Accel Atoms, 100X.VC, Blume Ventures and Startup India (DPIIT) list companies and often their founders. This is the best way to find new seed-stage startups.
+- **Funding news.** Inc42, Entrackr and YourStory publish who raised what each week. A startup that just raised is usually hiring.
+
+**Catch-all domains.** Some mail servers accept every address during the SMTP check, so a guess can't be confirmed. These are labelled **Risky / Catch-all**, never "Verified". The next step is either a checker built for catch-all domains (for example BounceBan) or skipping email for that founder: the app would offer a 300-character version of the message for a LinkedIn connection note or an X DM instead. Bulk-sending to unconfirmed catch-all addresses would hurt the candidate's own email reputation.
+
+**If one paid provider's coverage is too low,** chain two or three in order (for example Hunter, then Prospeo, then Findymail), each charging only when it finds an address. Only founders the previous provider missed move to the next one.
+
 **What I deliberately left out**, even though each would raise the hit rate:
 
 - **Email addresses from GitHub commit metadata.** They are often personal or out of date, and using them for outreach goes against what developers expect when they publish code.
@@ -204,6 +214,16 @@ commonground-web (Worker, cron every 5 min) ──> D1: send due test copies, re
 
 **Comparison.** Sending all 1,000 founders straight to Hunter would cost one Starter month: $49 for 2,000 credits, at 1 credit per email found and 0.5 per verification. That's simpler, but its coverage of early-stage Indian startups is weaker, and catch-all domains still come back as "unknown".
 
+**How the main strategies compare** (per 1,000 founders, same prices):
+
+| Strategy | Cost | Strength | Weakness |
+| --- | --- | --- | --- |
+| Format guesses + self-hosted Reacher | About $5 to $10 (one server-month) | Cheapest at scale; no per-check fee | Can't confirm catch-all domains; someone has to run the server |
+| Format guesses + bulk verifier (Reoon) | About $12 (6,000 checks fit in one $11.90 pack) | No server to maintain | Same catch-all blind spot; addresses in unusual formats are missed |
+| One finder API (Hunter Starter) | $49 (1,000 finds + 1,000 checks = 1,500 of 2,000 credits) | Fastest to build | Weaker coverage of early-stage Indian startups; you pay the plan even if many come back empty |
+| **Hybrid waterfall (the plan above)** | **About $15 to $20** | Free steps first; paid lookups only for the hard cases | More moving parts |
+| Founder-led inbound (section 9) | Mostly time | The founder hands over the inbox they actually read, with context | Low volume; slow to build |
+
 **Hit rate.** I have not measured it yet, so I don't quote one. The next step is a 100-founder pilot that reports each outcome separately: published, mailbox-verified, catch-all, paid-finder and not found.
 
 ---
@@ -222,9 +242,130 @@ commonground-web (Worker, cron every 5 min) ──> D1: send due test copies, re
 
 ## 9. Beyond the product: what I'd do as the founder
 
-1. **Turn job-alert emails into leads.** Connect Gmail read-only, limited to job-board senders. Every startup in a Wellfound, LinkedIn or Glassdoor alert gets added to People with its founders found and ranked. That's a live hiring signal the candidate already receives. The screen and flow are designed; it needs Google's verification for the read-only scope.
-2. **A protected inbox for each founder.** Cap how many CommonGround emails one founder can receive per week across all users, and send the slots to the best-matched candidates. Founders get fewer, better emails, so they keep reading them. That's what makes cold email keep working at scale.
-3. **Let founders opt in.** Startups claim their profile, state what they're hiring for, and choose their inbox. Discovery cost drops to $0 and accuracy to near 100%. This fits Proofr's direction of verified, proof-based hiring.
-4. **Lead with proof of work, not a CV.** Help the candidate make something small and specific for that startup: a 60-second Loom of a bug or onboarding fix, or a short teardown of their product. Founders reply to useful work far more than to résumés.
-5. **Learn from replies.** The Tracker already records Replied and Meeting outcomes. Use them to re-weight the ranking, for example if shared-college matches turn out to get fewer replies than stack matches.
-6. **Grow the dataset with evidence.** Add HR and hiring-manager contacts alongside founders, a reviewed contribution flow, and a suppression list that every user's sends respect.
+**The core risk.** Cold email to founders only works while founders keep reading it. If CommonGround succeeds, thousands of candidates email the same 500 founders, those inboxes fill up, and the channel dies. So my plan is in four tiers:
+
+1. Protect the founder's inbox.
+2. Get fresher hiring signals.
+3. Make each email worth replying to.
+4. Get founders to hand over the inbox they actually read.
+
+A learning loop then ties the four together.
+
+### Tier 1: Protect the founder's inbox (this keeps the whole product working)
+
+**1. A weekly "inbox budget" per founder.**
+
+- **What it is:** a cap on how many CommonGround emails one founder can receive per week, across all users. For example, 5 a week.
+- **How it works:** each week the slots go to the best-matched candidates, by score and draft quality (no spam warnings, under 120 words, at least one shared fact). Everyone else gets "this founder's inbox is full this week", plus the next-best founder at a similar startup, or the company's careers channel.
+- **Why it matters:** founders get fewer, better emails, so they keep reading. Candidates are told up front, instead of sending into a void.
+- **Effort:** small. The scheduler already "claims" each send before it goes out. Add a per-founder weekly counter in D1 and check it at claim time.
+
+**2. One-click, platform-wide opt-out.**
+
+- **What it is:** every email that goes out through CommonGround carries a "Don't send me CommonGround emails" link.
+- **How it works:** one click adds the founder to the suppression list, which every user's sends respect. The D1 table for it already exists.
+- **What to watch:** an opt-out rate creeping up is the earliest warning that quality is slipping.
+
+**3. Follow-up etiquette built in.**
+
+- **What it is:** exactly one polite follow-up, then stop.
+- **How it works:** the Calendar already shows a follow-up 4 days after an email is marked Sent. No sequences and no "bumping this to the top of your inbox".
+- **Why it matters:** this is what founders say they hate most about cold outreach.
+
+### Tier 2: Fresher hiring signals (who is hiring this week, not last year)
+
+**4. Job-alert emails become leads, without the hard Google approval.**
+
+- **What it is:** candidates already get dozens of Wellfound, LinkedIn and Glassdoor alerts a week. Every startup in those alerts should show up in People, with founders found and ranked.
+- **The cheap way to build it:** the candidate sets one Gmail filter that auto-forwards job-alert senders to a personal address such as `alerts+<id>@commonground…`. Cloudflare Email Routing hands each email to the email Worker, which is already written, and the Worker extracts the companies. It also has to answer Gmail's one-time "confirm this forwarding address" email. It's free and needs no Gmail permission.
+- **The harder way:** connecting Gmail read-only directly uses a "restricted" scope. Google requires an app review and a yearly third-party security assessment for that, so it's the later step.
+
+**5. Live job posts from careers pages.**
+
+- **What it is:** replace the dataset's "hiring focus" with real open roles.
+- **How it works:** many startups use applicant-tracking systems with public job-board feeds (Greenhouse, Lever, Ashby). Poll those once a day, and fall back to reading the careers page.
+- **What changes:** "Hiring focus: Full-Stack" becomes "3 open roles, posted this week".
+
+**6. New startups from funding and cohort feeds.**
+
+- **What it is:** a steady stream of newly funded and newly launched startups.
+- **How it works:** pull Inc42, Entrackr and YourStory funding news, plus YC, Antler India, Peak XV Surge and 100X.VC batches. Confirm each with MCA records, then add it to a review queue before it goes live.
+- **Why it matters:** a startup that just raised money is usually hiring, which makes it the best possible lead.
+
+### Tier 3: Make each email worth replying to
+
+**7. A proof-of-work kit.** Founders reply to useful work far more than to CVs, so the app helps the candidate make one small thing for that specific startup:
+
+- **A 60-second Loom.** Use their product for 10 minutes with your real account, find one bug or onboarding snag, and record the fix.
+- **A one-page teardown.** Three screenshots, three suggested improvements.
+- **An open-source contribution.** Several startups in the dataset have public repositories (Appsmith, Hasura and Composio, for example). The app links their "good first issue" list. A merged pull request is the strongest possible intro.
+
+The draft then opens with the artifact ("I recorded a 60-second fix for your sign-up flow: [link]"). **To measure:** compare reply rates with and without an artifact.
+
+**8. A fallback channel when the email is uncertain.**
+
+- **When:** the email is labelled Catch-all or Best guess.
+- **What:** the app writes a 300-character version for a LinkedIn connection note or an X DM. It uses the same facts and the same shared commonality.
+- **Why:** it protects the candidate's own email reputation.
+
+**9. Send from the candidate's own mailbox.**
+
+- **What:** connect Gmail or Outlook so emails go out from the candidate's own address.
+- **Why:** replies land where they actually read. Deliverability rests on their own address's reputation, and spreading sends across days (already built) keeps volume natural.
+
+### Tier 4: Get the founder to hand over the inbox they actually read
+
+A guessed `first@company.in` is often technically valid but buried under vendor spam. These plays flip it around: the founder gives their real email, with context and with consent.
+
+**10. Sector roundtables.**
+
+- **What:** a monthly 45-minute online session, such as "AI dev tools: seed founders × final-year builders", run on Luma (free for free events).
+- **How it gets the inbox:** founders register with the inbox they read and what they're hiring for. The best-matched candidates are invited.
+- **Later:** small in-person meetups in Bengaluru and Mumbai.
+
+**11. Teardown reports.**
+
+- **What:** publish something genuinely useful, for example "Onboarding teardown of 25 Indian AI startups", written by candidates on the platform.
+- **How it gets the inbox:** each featured startup is offered its private, detailed breakdown, and the founder chooses where to receive it.
+- **Bonus:** candidates get public proof of their work at the same time.
+
+**12. A founder spotlight newsletter.**
+
+- **What:** short interviews with early-stage founders about engineering and hiring lessons.
+- **How it gets the inbox:** being featured is an invitation founders accept, which brings their direct email, a 15-minute conversation and a current hiring signal.
+
+**13. Warm intros and referral chains.**
+
+- **Warm intros:** users can opt in as connectors, for example an alumnus of the founder's college or an ex-employee of the startup. A candidate can then use "ask for an intro" instead of writing cold.
+- **Referral chains:** after a meeting, the Tracker prompts the candidate to ask that founder for two introductions to peers from their accelerator batch.
+- **Communities:** partner with SaaSBoomi, The Product Folks and college coding clubs to reach both sides.
+
+**14. Founders claim their profile.**
+
+- **How claiming works:** a founder signs in with a magic link sent to their company-domain address. That proves who they are and confirms the mailbox in one step.
+- **What they control:** their open roles, preferred inbox, weekly budget, and a "not hiring right now" pause.
+- **What they get:** a free weekly shortlist of best-matched candidates, with proof of work attached.
+
+At that point discovery costs nothing and accuracy is near 100%. This is where CommonGround meets Proofr's direction: a two-sided, proof-based hiring network rather than a cold-email tool.
+
+### The learning loop
+
+**15. Re-weight the ranking from real outcomes.**
+
+- **What:** the Tracker already records Replied and Meeting. Once a few hundred outcomes are in, fit a simple model that predicts a reply from the six factor scores, and use it to adjust the weights.
+- **Until then:** keep the hand-set weights, so early noise can't skew them.
+- **Guardrail:** cap how much "shared college" can count, so candidates from less-known colleges aren't pushed down. Background should open doors, not close them.
+- **A/B testing:** compare the three email structures, and show each user their own numbers (for example, "your Product-first emails get twice the replies").
+
+**What I'd track:**
+
+- **North-star metric:** meetings booked per 100 emails sent.
+- **Health metrics:** each founder's reply rate, the opt-out rate, and the share of emails that include proof of work.
+
+**What I'd build first (90 days):**
+
+| When | Build | Why first |
+| --- | --- | --- |
+| Month 1 | Inbox budget, platform-wide opt-out, follow-up limit, LinkedIn/X fallback, forwarded job alerts | Small builds that protect the channel; most of the plumbing already exists |
+| Month 2 | Founder profile claiming, careers-page and funding feeds, proof-of-work kit | Fresher data and better emails |
+| Month 3 | First roundtable and teardown report, re-weighting once outcomes exist | Inbound plays need content and an audience; re-weighting needs data |

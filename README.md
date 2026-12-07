@@ -147,7 +147,19 @@ flowchart LR
 - **More users:** Workers scale automatically worldwide with no servers. Each user's data is keyed by user ID, and expensive work (verification, scheduled sends) already runs in the background through a cron job and queue. Next steps: Workers Paid, then D1 read replicas, then splitting databases by region.
 - **More startups:** scoring is pure in-memory code, fast for thousands of founders. For 100k+, pre-filter in SQL (city, sector, stage), keep project similarity in a vector index (Cloudflare Vectorize), and cache each user's ranking in KV.
 - **More data:** the discovery and verification waterfall runs as queued jobs with per-domain rate limits, and new contacts go to a review queue before they're used. Results are re-verified on a schedule, and a suppression list is respected by every user's sends.
-- **Protecting founders at scale:** cap how many CommonGround emails one founder receives per week across all users, so the channel stays worth reading (see [Beyond the product](docs/METHODOLOGY.md#9-beyond-the-product-what-id-do-as-the-founder)).
+- **Protecting founders at scale:** cap how many CommonGround emails one founder receives per week across all users, so the channel stays worth reading.
+
+### What's next: beyond the product
+
+Cold email to founders only works while founders keep reading it. The plan, in four tiers (full detail in [section 9 of the methodology](docs/METHODOLOGY.md#9-beyond-the-product-what-id-do-as-the-founder)):
+
+| Tier | Ideas |
+| --- | --- |
+| **1. Protect the founder's inbox** | A weekly cap on emails per founder across all users, with slots going to the best matches. One-click platform-wide opt-out. Exactly one follow-up, then stop. |
+| **2. Fresher hiring signals** | Job-alert emails forwarded to CommonGround become leads, with no Gmail permission needed. Live roles from careers-page feeds (Greenhouse, Lever, Ashby). New startups from funding news and accelerator batches, checked against MCA records. |
+| **3. Emails worth replying to** | A proof-of-work kit: a 60-second bug-fix Loom, a one-page teardown, or a first open-source contribution. A LinkedIn/X version when the email is uncertain. Sending from the candidate's own mailbox. |
+| **4. The founder hands over the inbox** | Sector roundtables, teardown reports, a founder spotlight newsletter, warm intros from alumni and ex-employees, and founders claiming their profile to state open roles and their real inbox. |
+| **Learning loop** | Re-weight the ranking from Replied and Meeting outcomes, with a cap so "shared college" can't push other candidates down. North-star metric: meetings per 100 emails. |
 
 ---
 
